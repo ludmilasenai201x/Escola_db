@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduAccess | Controle de Acesso Escolar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">E</div><div><strong>EduAccess</strong><span>GESTÃO ESCOLAR</span></div></div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <nav>
+      <a class="nav-item active" href="#dashboard"><span>▦</span> Visão geral</a>
+      <a class="nav-item" href="#movimentacoes"><span>⇄</span> Movimentações</a>
+      <a class="nav-item" href="#registrar"><span>＋</span> Registrar acesso</a>
+      <a class="nav-item" href="#pessoas"><span>♙</span> Pessoas cadastradas</a>
+    </nav>
+    <div class="sidebar-bottom"><i></i><div><strong>Modo demonstração</strong><span>Dados do arquivo escola_db</span></div></div>
+  </aside>
+
+  <main class="main-content" id="dashboard">
+    <header class="topbar">
+      <div><div class="eyebrow">SISTEMA DE CONTROLE ESCOLAR</div><h1>Painel de acesso</h1><p class="subtitle">Acompanhe entradas, saídas e pessoas presentes na escola.</p></div>
+      <div class="topbar-right"><div class="today-chip">◷ <span id="reference-date">26/11/2026</span></div><div class="profile"><div class="avatar">AD</div><div><strong>Administrador</strong><span>Gestor do sistema</span></div></div></div>
+    </header>
+
+    <div class="notice"><strong>Dados de demonstração:</strong> os indicadores abaixo utilizam os seis registros de acesso enviados no SQL, referentes a 26/11/2026.</div>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">Pessoas dentro</span><span class="stat-icon purple">⌂</span></div><div class="stat-value" id="inside-count">0</div><div class="stat-foot"><span class="live-dot"></span> Último registro de cada pessoa</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">Entradas</span><span class="stat-icon green">↓</span></div><div class="stat-value" id="entries-count">0</div><div class="stat-foot">Registros de entrada na data</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">Saídas</span><span class="stat-icon orange">↑</span></div><div class="stat-value" id="exits-count">0</div><div class="stat-foot">Registros de saída na data</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">Pessoas que passaram</span><span class="stat-icon blue">◎</span></div><div class="stat-value" id="circulation-count">0</div><div class="stat-foot">Pessoas únicas com acesso registrado</div></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel movement-panel" id="movimentacoes">
+        <div class="panel-heading"><div><h2>Histórico de acessos</h2><p>Informações da tabela <code>acessos</code> relacionadas a <code>pessoas</code></p></div><span class="pill"><span class="live-dot"></span> Histórico</span></div>
+        <div class="table-tools">
+          <input id="search-input" type="search" placeholder="Buscar pessoa..." aria-label="Buscar pessoa">
+          <select id="type-filter" aria-label="Filtrar categoria"><option value="todos">Todas as categorias</option><option value="aluno">Alunos</option><option value="funcionario">Funcionários</option><option value="visitante">Visitantes</option></select>
+          <select id="direction-filter" aria-label="Filtrar movimentação"><option value="todos">Entradas e saídas</option><option value="entrada">Entrada</option><option value="saida">Saída</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>PESSOA</th><th>CATEGORIA</th><th>CURSO / IDENTIFICAÇÃO</th><th>TIPO</th><th>DATA E HORA</th><th>SITUAÇÃO</th></tr></thead><tbody id="movement-table"></tbody></table><div class="empty-state" id="empty-state" hidden>Nenhum acesso encontrado.</div></div>
+        <div class="table-footer"><span id="results-count">0 registros</span><span>Fonte: INSERTs do SQL enviado</span></div>
+      </article>
+
+      <aside class="right-column">
+        <article class="panel quick-panel" id="registrar">
+          <div class="panel-heading"><div><h2>Registrar acesso</h2><p>Insere um novo registro na tabela acessos</p></div><span class="quick-icon">＋</span></div>
+          <form id="access-form">
+            <label for="person-select">Pessoa cadastrada</label>
+            <select id="person-select" required><option value="">Selecione uma pessoa</option></select>
+            <label for="movement-direction">Tipo de acesso</label>
+            <select id="movement-direction" required><option value="entrada">Entrada</option><option value="saida">Saída</option></select>
+            <button class="primary-button" type="submit">＋ Registrar movimentação</button>
+            <p class="form-note" id="form-feedback" role="status">A demonstração usa as pessoas existentes na tabela pessoas.</p>
+          </form>
+        </article>
+        <article class="panel breakdown-panel">
+          <div class="panel-heading"><div><h2>Pessoas dentro</h2><p>Distribuição por tipo_pessoa</p></div></div>
+          <div class="category-row"><div class="category-info"><span class="category-dot student"></span><span>Alunos</span><strong id="inside-students">0</strong></div><div class="bar-track"><div class="bar-fill student-fill" id="bar-students"></div></div></div>
+          <div class="category-row"><div class="category-info"><span class="category-dot staff"></span><span>Funcionários</span><strong id="inside-staff">0</strong></div><div class="bar-track"><div class="bar-fill staff-fill" id="bar-staff"></div></div></div>
+          <div class="category-row"><div class="category-info"><span class="category-dot visitor"></span><span>Visitantes</span><strong id="inside-visitors">0</strong></div><div class="bar-track"><div class="bar-fill visitor-fill" id="bar-visitors"></div></div></div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="panel people-panel" id="pessoas">
+      <div class="panel-heading"><div><h2>Pessoas cadastradas</h2><p>Junção da tabela pessoas com alunos, funcionarios e visitantes</p></div><span class="counter" id="people-total">4 cadastros</span></div>
+      <div class="people-grid" id="people-grid"></div>
+    </section>
+    <footer>EduAccess <span>•</span> Interface acadêmica baseada no banco escola_db</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
